@@ -1,0 +1,4 @@
+# Published Material assets are byte-for-byte copies from the upstream wheels.
+docs/assets/stylesheets/*.min.css binary
+docs/assets/javascripts/*.min.js binary
+docs/assets/javascripts/workers/*.min.js binary
