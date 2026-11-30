@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block styles %}
+  {% include "partials/theme-recovery.html" %}
+  {{ super() }}
+{% endblock %}
+
 {% block htmltitle %}
   {% include "partials/browser-title.html" %}
 {% endblock %}

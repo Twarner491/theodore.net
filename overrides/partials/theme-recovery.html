@@ -1,0 +1,22 @@
+{# Keep the header usable if Material's base stylesheet cannot load. Zero
+   specificity lets the theme and page styles take precedence at every size. #}
+<style>
+  :where(.md-toggle) { display: none; }
+  :where(.md-option) { position: absolute; width: 0; height: 0; opacity: 0; }
+  :where(.md-header) { box-sizing: border-box; }
+  :where(.md-header__inner) { display: flex; align-items: center; }
+  :where(.md-header__title) { flex-grow: 1; }
+  :where(.md-header svg) { width: 24px; height: 24px; }
+</style>
+<script>
+  // Retry a failed base stylesheet once with a fresh cache key.
+  document.addEventListener("error", function retryTheme(event) {
+    const link = event.target;
+    if (!(link instanceof HTMLLinkElement) ||
+        !link.matches('link[rel="stylesheet"][href*="assets/stylesheets/main."]')) return;
+    document.removeEventListener("error", retryTheme, true);
+    const url = new URL(link.href);
+    url.searchParams.set("retry", "1");
+    link.href = url.href;
+  }, true);
+</script>

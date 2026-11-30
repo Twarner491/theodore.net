@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block styles %}
+  {% include "partials/theme-recovery.html" %}
+  {{ super() }}
+{% endblock %}
+
 {# Product (and accessory) pages get a "Buy " tab title so they don't collide with a
    project page of the same name. Everything else keeps Material's default title. #}
 {% block htmltitle %}
