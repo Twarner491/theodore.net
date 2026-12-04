@@ -1068,14 +1068,16 @@
   let root, P, build, qty = 1, slide = 0, navTrail = [];
 
   function detailSections(p) {
-    let h = '<details class="pe-details"><summary>What’s in the box</summary><ul class="pe-contents-list pe-box-contents"></ul></details>';
-    (p.sections || []).forEach((s) => {
-      h += '<details class="pe-details"><summary>' + s.label + "</summary>" +
+    const box = '<details class="pe-details"><summary>What’s in the box</summary><ul class="pe-contents-list pe-box-contents"></ul></details>';
+    const rows = (p.sections || []).map((s) => {
+      if (s.boxContents) return box;
+      return '<details class="pe-details"><summary>' + s.label + "</summary>" + (s.embed || "") +
         (s.items ? '<ul class="pe-contents-list">' + s.items.map((x) => "<li>" + x + "</li>").join("") + "</ul>"
                  : '<div class="pe-details-body">' + (s.html || "") + "</div>") + "</details>";
     });
-    if (p.colophon) h += '<details class="pe-details"><summary>Software &amp; licenses</summary><div class="pe-details-body">' + p.colophon + "</div></details>";
-    return h;
+    if (!rows.includes(box)) rows.unshift(box);
+    if (p.colophon) rows.push('<details class="pe-details"><summary>Software &amp; licenses</summary><div class="pe-details-body">' + p.colophon + "</div></details>");
+    return rows.join("");
   }
   /* Where the back arrow points: return to the product page you actually arrived from.
      `parentId` remains catalog taxonomy only; without a valid browsing trail every product,
@@ -1496,6 +1498,13 @@
         writeTrail(navTrail.slice(0, -1));   // same-tab navigation up: pop the trail so it doesn't loop back
     });
     wireDetailProductLinks(P);
+    $$(".pe-video-play", root).forEach((button) => {
+      button.addEventListener("click", () => {
+        const player = button.parentElement.querySelector("template").content.querySelector("iframe").cloneNode(true);
+        button.replaceWith(player);
+        player.focus();
+      });
+    });
     $$(".opt-seg button", root).forEach((b) => b.addEventListener("click", () => { build = b.dataset.opt; qty = 1; updateVariant(); }));
     wireSlider();
     $(".pe-arrow.prev", root).addEventListener("click", () => goto(slide - 1));

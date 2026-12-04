@@ -92,9 +92,24 @@ retiredVariants:
       - Wall-hanging hardware
 sections:
   - label: How it works
-    html: The framed e-ink display dynamically updates to show a collage of the birds heard most recently near your ZIP code.
-  - label: Pairs with
-    html: <a href="/store/avian-mic/">Bird Mic Kit</a> or <a href="https://www.birdweather.com/shop-birdweather-puc" target="_blank" rel="noopener noreferrer">BirdWeather PUC</a> to populate the screen with your own bioacoustics data. Not required.
+    embed: >-
+      <div class="embed-frame"><div class="embed-inner">
+        <button class="pe-video-play" type="button" aria-label="Play the Avian Visitors unboxing video">
+          <img src="/assets/images/AvianVisitors/unboxing.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <svg aria-hidden="true" width="64" height="44" viewBox="0 0 64 44">
+            <rect width="64" height="44" rx="12" fill="#f03"/>
+            <path d="M26 12v20l17-10z" fill="#fff"/>
+          </svg>
+        </button>
+        <template><iframe src="https://www.youtube.com/embed/qObmSdn5nhQ?autoplay=1&amp;playsinline=1"
+          title="Theodore.net&#39;s new dynamic bird-collaging wall art"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+      </div></div>
+    html: >-
+      The framed e-ink display dynamically updates to show a collage of the birds heard most recently near your ZIP code.
+      Pairs with <a href="/store/avian-mic/">Bird Mic Kit</a> or <a href="https://www.birdweather.com/shop-birdweather-puc" target="_blank" rel="noopener noreferrer">BirdWeather PUC</a> to populate the screen with your own bioacoustics data. Not required.
+  - boxContents: true
   - label: Dimensions
     html: 11.75 × 14.75 × 0.96 in
 ---
