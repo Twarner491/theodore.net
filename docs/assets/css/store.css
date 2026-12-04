@@ -310,6 +310,12 @@ header .md-header__option, header .md-header__button { pointer-events: auto; }
 #product-detail .pe-softnote { margin: 1.1em 0 0; font-family: "JetBrains Mono"; font-size: 0.74em; font-weight: 300; line-height: 1.6; opacity: 0.42; }
 #product-detail .pe-details-body { font-family: "JetBrains Mono"; font-size: 0.82em; font-weight: 300; line-height: 1.7; opacity: 0.6; padding-bottom: 1.1em; }
 #product-detail .pe-details-body a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+#product-detail .pe-details .embed-frame { margin: 0 0 0.8em; }
+.pe-video-play { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; padding: 0; cursor: pointer; background: #000; }
+.pe-video-play img, .pe-video-play svg { grid-area: 1 / 1; }
+.pe-video-play img { display: block; width: 100%; height: 100%; }
+.pe-video-play svg { position: relative; }
+.pe-video-play:focus-visible { outline: 3px solid white; outline-offset: -4px; border-radius: inherit; }
 
 /* header cart */
 .store-cart-btn { position: relative; cursor: pointer; color: var(--md-default-fg-color); }

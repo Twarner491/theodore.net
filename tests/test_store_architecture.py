@@ -79,7 +79,7 @@ class AvianVisitorsStoreArchitectureTests(unittest.TestCase):
         self.assertIn(('kits', 'avian-visitors-kit'), listings)
         self.assertNotIn(('kits', 'avian-visitors'), listings)
 
-    def test_assembled_copy_is_reduced_to_four_essential_sections(self):
+    def test_assembled_frame_sections_and_copy(self):
         assembled = self.products['avian-visitors']
         variant = assembled['variants'][0]
 
@@ -87,25 +87,26 @@ class AvianVisitorsStoreArchitectureTests(unittest.TestCase):
         self.assertEqual(variant['softwareNote'], "I assemble each frame by hand. Batches 1 and 2 are expected to ship by the end of 2026, and I'm working hard to get subsequent batches out as soon as possible.")
         self.assertNotIn('colophon', assembled)
         self.assertEqual(
-            [section['label'] for section in assembled['sections']],
-            ['How it works', 'Pairs with', 'Dimensions'],
+            [section.get('label') for section in assembled['sections']],
+            ['How it works', None, 'Dimensions'],
         )
+        self.assertEqual(assembled['sections'][1], {'boxContents': True})
         self.assertEqual(
             assembled['sub'],
             'A battery-powered e-paper frame that collages birds heard near your ZIP code.',
         )
+        how = assembled['sections'][0]
+        self.assertIn('<template><iframe src="https://www.youtube.com/embed/qObmSdn5nhQ?autoplay=1', how['embed'])
+        self.assertIn('class="embed-inner"', how['embed'])
+        self.assertTrue((DOCS / 'assets/images/AvianVisitors/unboxing.webp').is_file())
         self.assertEqual(
-            assembled['sections'][0]['html'],
+            how['html'],
             'The framed e-ink display dynamically updates to show a collage of the birds '
-            'heard most recently near your ZIP code.',
+            'heard most recently near your ZIP code. Pairs with <a href="/store/avian-mic/">Bird Mic Kit</a> '
+            'or <a href="https://www.birdweather.com/shop-birdweather-puc" target="_blank" '
+            'rel="noopener noreferrer">BirdWeather PUC</a> to populate the screen with your own '
+            'bioacoustics data. Not required.',
         )
-        pairs = assembled['sections'][1]['html']
-        self.assertNotIn('<ul', pairs)
-        self.assertIn('href="/store/avian-mic/"', pairs)
-        self.assertIn('href="https://www.birdweather.com/shop-birdweather-puc"', pairs)
-        self.assertIn('target="_blank"', pairs)
-        self.assertIn('rel="noopener noreferrer"', pairs)
-        self.assertTrue(pairs.endswith('Not required.'))
         self.assertEqual(assembled['sections'][2]['html'], '11.75 × 14.75 × 0.96 in')
 
     def test_assembled_frame_cross_sells_the_bird_mic_as_a_kit(self):
