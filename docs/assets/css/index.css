@@ -451,6 +451,132 @@ header {
   backdrop-filter: blur(9px);
 }
 
+/* The plane turns beyond the frame. Both poses share a hitch at (26, 16)
+   in card units, or (130, 80) in the airframe photographs. */
+.flyby {
+  --loop: 46s;
+  --start: -8s;
+  --flight: var(--loop) var(--start) infinite;
+  opacity: .84;
+}
+
+.flyby-west { --return-view: hidden; }
+.flyby-east { --return-view: visible; }
+.flyby-aircraft { transform-origin: 130px 80px; transform: rotate(-5.5deg); }
+.flyby-tow { transform-origin: 26px 16px; }
+
+.flyby-west .flyby-shutter { filter: blur(3.1px); }
+.flyby-east .flyby-shutter { filter: blur(3.85px); }
+
+/* Change distance and atmospheric contrast together. The eastbound leg
+   is farther away, with the sun on the nose and a slower ground track. */
+@keyframes cross-sky {
+  0%, 100% { transform: translateX(1040px) scale(.81); opacity: .75; }
+  22% { transform: translateX(760px) scale(.90); opacity: .88; }
+  45% { transform: translateX(445px) scale(.86); opacity: .89; }
+  50% { transform: translateX(628px) scale(-.84, .84); opacity: .84; }
+  74% { transform: translateX(928px) scale(-.86, .86); opacity: .81; }
+  98% { transform: translateX(1220px) scale(-.78, .78); opacity: .71; }
+}
+
+/* Ease only the climb and descent, so the plane carries speed over the crest. */
+@keyframes flyby-altitude {
+  0%, 100% { translate: 0 183px; }
+  28% { translate: 0 155px; }
+  45% { translate: 0 169px; }
+  50% { translate: 0 169px; }
+  71% { translate: 0 189px; }
+  98% { translate: 0 156px; }
+}
+
+/* Pitch follows the projected climb rate, allowing for the attitude in each
+   photograph. The banner follows the height flown one tow length earlier. */
+@keyframes flyby-pitch {
+  0%, 100% { transform: rotate(-5.5deg); }
+  6% { transform: rotate(-1.4deg); }
+  13% { transform: rotate(2.1deg); }
+  20% { transform: rotate(-0.1deg); }
+  25% { transform: rotate(-3.7deg); }
+  28% { transform: rotate(-5.5deg); }
+  32% { transform: rotate(-8.9deg); }
+  36% { transform: rotate(-11.4deg); }
+  40% { transform: rotate(-9.8deg); }
+  45% { transform: rotate(-5.5deg); }
+  50% { transform: rotate(-8.0deg); }
+  55% { transform: rotate(-12.4deg); }
+  60% { transform: rotate(-15.5deg); }
+  65% { transform: rotate(-13.3deg); }
+  71% { transform: rotate(-8.0deg); }
+  77% { transform: rotate(-2.6deg); }
+  84% { transform: rotate(1.8deg); }
+  91% { transform: rotate(-1.7deg); }
+  98% { transform: rotate(-8.0deg); }
+}
+
+@keyframes flyby-tow-pitch {
+  0%, 100% { transform: rotate(0.0deg); }
+  6% { transform: rotate(1.7deg); }
+  13% { transform: rotate(6.2deg); }
+  20% { transform: rotate(7.0deg); }
+  25% { transform: rotate(3.9deg); }
+  28% { transform: rotate(2.0deg); }
+  32% { transform: rotate(-0.8deg); }
+  36% { transform: rotate(-4.0deg); }
+  40% { transform: rotate(-5.4deg); }
+  45% { transform: rotate(-2.7deg); }
+  50% { transform: rotate(0.0deg); }
+  55% { transform: rotate(-1.5deg); }
+  60% { transform: rotate(-5.5deg); }
+  65% { transform: rotate(-6.9deg); }
+  71% { transform: rotate(-3.0deg); }
+  77% { transform: rotate(2.1deg); }
+  84% { transform: rotate(8.0deg); }
+  91% { transform: rotate(8.7deg); }
+  98% { transform: rotate(3.2deg); }
+}
+
+@keyframes flyby-bank {
+  50% { visibility: var(--return-view); }
+}
+
+@keyframes turn-banner {
+  50% { transform: translateX(-96px); }
+}
+
+@keyframes propeller-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flyby {
+    animation: cross-sky var(--flight) linear, flyby-altitude var(--flight) ease-in-out;
+  }
+
+  .flyby-aircraft { animation: flyby-pitch var(--flight) linear; }
+  .flyby-west, .flyby-east { animation: flyby-bank var(--flight) steps(1, end); }
+  .flyby-prop { animation: propeller-spin .16s linear infinite; }
+  .flyby-tow { animation: flyby-tow-pitch var(--flight) linear; }
+  /* The cloth keeps catching air when the aircraft is held under the pointer. */
+  .flyby-cloth { filter: url(#tow-wind); }
+  .flyby:has(:focus-visible) .flyby-cloth { filter: none; }
+  .flyby-print { animation: turn-banner var(--flight) steps(1, end); }
+
+  /* Hold the tiny target still without cutting the engine. */
+  .flyby:hover, .flyby:hover :not(.flyby-prop) {
+    animation-play-state: paused;
+  }
+
+  /* Bring the link into view even if it was offscreen when tabbed to. */
+  .flyby:has(:focus-visible), .flyby:has(:focus-visible) * {
+    animation: none;
+  }
+}
+
+.flyby a:focus-visible {
+  outline: 10px solid #183b5a;
+  outline-offset: 12px;
+}
+
 .projparent {
   position: relative;
   width: 100%;
