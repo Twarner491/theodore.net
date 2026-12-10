@@ -122,6 +122,30 @@ search:
                             <clipPath id="clipImageTone">
                                 <path d="M847.468 115H819.532H658.601H649.2C645.28 115 643.319 115 641.822 115.763C640.505 116.434 639.434 117.505 638.763 118.822C638 120.319 638 122.28 638 126.2V135.343V470.823V480.8C638 484.72 638 486.681 638.763 488.178C639.434 489.495 640.505 490.566 641.822 491.237C643.319 492 645.28 492.165 649.2 492.165H659.601H749.535H759.685C760.842 492.165 761.42 492.165 761.909 492.176C784.891 492.699 803.397 511.205 803.92 534.187C803.931 534.676 803.931 535.254 803.931 536.411V565.657V575.731C803.931 579.651 804 581.681 804.763 583.178C805.434 584.495 806.505 585.566 807.822 586.237C809.319 587 811.28 587 815.2 587L825.463 586.931L1007.4 587H1017.8C1021.72 587 1023.68 587 1025.18 586.237C1026.5 585.566 1027.57 584.495 1028.24 583.178C1029 581.681 1029 579.72 1029 575.8V565.657V136.343V126.2C1029 122.28 1029 120.319 1028.24 118.822C1027.57 117.505 1026.5 116.434 1025.18 115.763C1023.68 115 1021.72 115 1017.8 115H1007.4H847.468Z" />
                             </clipPath>
+                            <clipPath id="stratolink-sky">
+                                <!-- Leave the foreground balloon tether visible between the two halves of the sky. -->
+                                <path d="M638 124H873.5L857 250H638Z M875.2 124H1028V250H858.8Z" />
+                            </clipPath>
+                            <path id="tow-plane-shape" d="M1 53L8 49L34 50L36 43L35 2L39 1L55 6L63 34L64 49L69 58L87 63L116 64L117 61L123 61L138 50L149 56L135 75L136 79L133 80L131 89L118 87L114 77L67 76L63 91L55 89L48 89L44 91L41 88L44 84L41 73L30 73L17 70L17 75L12 77L12 67L8 62L7 57Z" />
+                            <path id="tow-bank-shape" d="M1 69L4 65L22 59L23 56L21 53L23 52L31 49L52 50L62 41L73 38L100 25L113 24L121 27L122 30L106 41L99 49L82 56L82 59L95 66L122 67L134 54L140 53L141 56L144 57L141 71L147 73L146 77L136 83L118 87L108 86L110 81L59 77L51 83L51 88L47 89L45 88L45 83L51 82L55 78L54 75L38 71L37 78L33 79L32 76L35 70L11 73L3 71Z" />
+                            <g id="tow-propeller">
+                                <path d="M0 0Q-7 -8 -2 -21Q3 -23 3 -17L2 0Q7 8 2 21Q-3 23 -3 17L-2 0Z" fill="#6f8398" fill-opacity=".60" />
+                                <path d="M-2 -20L2 -19M2 20L-2 19" stroke="#e6e4d8" stroke-width="3" />
+                            </g>
+                            <clipPath id="tow-banner-side">
+                                <rect width="96" height="40" />
+                            </clipPath>
+                            <!-- Each frame contains both padded faces. The red and green channels move
+                                 the fabric. Blue shades each face from the same sun direction. -->
+                            <filter id="tow-wind" x="0" y="0" width="192" height="40" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                <feImage href="/assets/images/index/tow-flow.png" x="0" y="0" width="192" height="3200" preserveAspectRatio="none" result="wind">
+                                    <animate attributeName="y" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0;-40;-80;-120;-160;-200;-240;-280;-320;-360;-400;-440;-480;-520;-560;-600;-640;-680;-720;-760;-800;-840;-880;-920;-960;-1000;-1040;-1080;-1120;-1160;-1200;-1240;-1280;-1320;-1360;-1400;-1440;-1480;-1520;-1560;-1600;-1640;-1680;-1720;-1760;-1800;-1840;-1880;-1920;-1960;-2000;-2040;-2080;-2120;-2160;-2200;-2240;-2280;-2320;-2360;-2400;-2440;-2480;-2520;-2560;-2600;-2640;-2680;-2720;-2760;-2800;-2840;-2880;-2920;-2960;-3000;-3040;-3080;-3120;-3160" />
+                                </feImage>
+                                <feDisplacementMap in="SourceGraphic" in2="wind" scale="8" xChannelSelector="R" yChannelSelector="G" result="cloth" />
+                                <feColorMatrix in="wind" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="light" />
+                                <feComposite in="cloth" in2="light" operator="arithmetic" k1=".10" k2=".90" result="shaded" />
+                                <feComposite in="shaded" in2="cloth" operator="atop" />
+                            </filter>
                             <path id="circlePath" d="M 1137 797 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0" />
                         </defs>
                         <g id="title-group" class="title">
@@ -168,13 +192,52 @@ search:
                                 <rect x="143.5" y="212.5" width="466" height="287" rx="24.5" stroke="var(--md-default-fg-color--lighter)" stroke-opacity="0.2" />
                             </g>
                         </a>
-                        <a target="_blank" href="https://stratolink.org" aria-label="Stratolink">
-                            <g id="image-card-3" class="project">
+                        <g id="image-card-3" class="project">
+                            <a target="_blank" href="https://stratolink.org" aria-label="Stratolink">
                                 <path d="M848.04 107H818.96H652.485C644.615 107 640.679 107 637.673 108.503C635.029 109.825 632.879 111.935 631.532 114.53C630 117.48 630 121.342 630 129.066V477.986C630 485.71 630 489.572 631.532 492.522C632.879 495.117 635.029 497.227 637.673 498.549C640.679 500.052 644.615 500.052 652.485 500.052H750.262H760.035C780.16 500.052 796.475 516.367 796.475 536.493V572.934C796.475 580.658 796.475 584.52 798.007 587.47C799.354 590.065 801.504 592.175 804.149 593.497C807.155 595 811.09 595 818.96 595H818.96H1014.52H1014.52C1022.39 595 1026.32 595 1029.33 593.497C1031.97 592.175 1034.12 590.065 1035.47 587.47C1037 584.52 1037 580.658 1037 572.934V129.066V129.066C1037 121.342 1037 117.48 1035.47 114.53C1034.12 111.935 1031.97 109.825 1029.33 108.503C1026.32 107 1022.39 107 1014.52 107H848.04Z" fill="var(--md-default-fg-color--lightest)" stroke="var(--md-default-fg-color--lighter)" stroke-opacity="0.2" />
                                 <image x="638" y="107" width="390" height="488" clip-path="url(#clipImageTone)" preserveAspectRatio="xMidYMid slice" alt="Stratolink" loading="eager" fetchpriority="high" href="/assets/images/Stratolink/thumb.JPG" />
                                 <path d="M847.468 115H819.532H658.601H649.2C645.28 115 643.319 115 641.822 115.763C640.505 116.434 639.434 117.505 638.763 118.822C638 120.319 638 122.28 638 126.2V135.343V470.823V480.8C638 484.72 638 486.681 638.763 488.178C639.434 489.495 640.505 490.566 641.822 491.237C643.319 492 645.28 492.165 649.2 492.165H659.601H749.535H759.685C760.842 492.165 761.42 492.165 761.909 492.176C784.891 492.699 803.397 511.205 803.92 534.187C803.931 534.676 803.931 535.254 803.931 536.411V565.657V575.731C803.931 579.651 804 581.681 804.763 583.178C805.434 584.495 806.505 585.566 807.822 586.237C809.319 587 811.28 587 815.2 587L825.463 586.931L1007.4 587H1017.8C1021.72 587 1023.68 587 1025.18 586.237C1026.5 585.566 1027.57 584.495 1028.24 583.178C1029 581.681 1029 579.72 1029 575.8V565.657V136.343V126.2C1029 122.28 1029 120.319 1028.24 118.822C1027.57 117.505 1026.5 116.434 1025.18 115.763C1023.68 115 1021.72 115 1017.8 115H1007.4H847.468Z" fill="none" stroke="var(--md-default-fg-color--lighter)" stroke-opacity="0.2" />
+                            </a>
+                            <g clip-path="url(#stratolink-sky)" pointer-events="none">
+                                <g class="flyby" transform="translate(677 166) scale(.88)">
+                                    <g class="flyby-tow" aria-hidden="true">
+                                        <path d="M26 16Q50 21.8 73 24" stroke="#798791" stroke-width=".44" opacity=".26" />
+                                        <g class="flyby-banner" transform="translate(80 8)">
+                                            <path d="M6 4L-7 16L6 28" stroke="#839099" stroke-width=".38" opacity=".21" />
+                                            <g transform="translate(0 -4)" clip-path="url(#tow-banner-side)">
+                                                <g class="flyby-print">
+                                                    <image class="flyby-cloth" width="192" height="40" href="/assets/images/index/tow-banner.webp" />
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                    <a href="https://boob.horse/" target="_blank" rel="noopener noreferrer nofollow" aria-label="boob.horse (opens in a new tab)" transform="scale(.2)">
+                                        <g class="flyby-aircraft">
+                                            <g class="flyby-west">
+                                                <image x="-20" y="-20" width="190" height="132" href="/assets/images/index/tow-plane.webp" />
+                                                <use href="#tow-plane-shape" fill="transparent" pointer-events="visibleFill" />
+                                                <g class="flyby-shutter">
+                                                    <g transform="translate(5 53) rotate(-6) scale(.25 1)">
+                                                        <circle r="21" fill="#8696a5" opacity=".12" />
+                                                        <use class="flyby-prop" href="#tow-propeller" pointer-events="visiblePainted" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                            <g class="flyby-east" visibility="hidden">
+                                                <image x="-20" y="-20" width="190" height="132" href="/assets/images/index/tow-bank.webp" />
+                                                <use href="#tow-bank-shape" fill="transparent" pointer-events="visibleFill" />
+                                                <g class="flyby-shutter">
+                                                    <g transform="translate(25 54) rotate(21) scale(.48 .9)">
+                                                        <circle r="21" fill="#8696a5" opacity=".12" />
+                                                        <use class="flyby-prop" href="#tow-propeller" pointer-events="visiblePainted" />
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </a>
+                                </g>
                             </g>
-                        </a>
+                        </g>
                         <a class="circleLink" href="https://theodore.net/projects">
                             <g class="circleGroup" id="circleGroup">
                                 <circle class="abtbtn" stroke="none" fill="var(--md-default-bg-color)" cx="1137" cy="797" r="50" onmouseenter="leftrevoff()" onmouseleave="leftrevon()" />
