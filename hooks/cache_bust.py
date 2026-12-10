@@ -83,7 +83,7 @@ def on_config(config):
 
 def on_post_page(output, page, config):
     # These card assets also have absolute references authored directly in templates.
-    for asset in ("assets/js/index.js", "assets/css/projects/project.css", "assets/css/store.css",
+    for asset in ("assets/js/index.js", "assets/css/index.css", "assets/css/projects/project.css", "assets/css/store.css",
                   "assets/js/header.js", "assets/css/header.css"):
         reference = '/' + asset + '"'
         if reference in output:
