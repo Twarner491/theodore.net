@@ -72,8 +72,10 @@ class StorefrontAssetCacheBustTest(unittest.TestCase):
         self.assertEqual(result["extra_css"][2], "assets/css/extra.css")
 
     def test_project_card_assets_in_templates_receive_content_versions(self):
-        html = '<link href="/assets/css/projects/project.css"><script src="/assets/js/index.js"></script>'
+        html = ('<link href="/assets/css/index.css"><link href="/assets/css/projects/project.css">'
+                '<script src="/assets/js/index.js"></script>')
         result = CACHE_BUST.on_post_page(html, None, {"config_file_path": str(ROOT / "mkdocs.yml")})
+        self.assertRegex(result, r'/assets/css/index\.css\?h=[0-9a-f]{8}')
         self.assertRegex(result, r'/assets/css/projects/project\.css\?h=[0-9a-f]{8}')
         self.assertRegex(result, r'/assets/js/index\.js\?h=[0-9a-f]{8}')
 
