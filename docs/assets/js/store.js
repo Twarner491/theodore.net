@@ -2285,6 +2285,7 @@
   function trackUrl(carrier, tracking) {
     if (!tracking) return "";
     const t = encodeURIComponent(tracking), c = carrier || "";
+    if (/^(?:Asendia|USAExportPBA)\b/i.test(c)) return "https://track.asendia.com/track/" + t;
     if (/usps/i.test(c)) return "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + t;
     if (/ups/i.test(c)) return "https://www.ups.com/track?tracknum=" + t;
     if (/fedex/i.test(c)) return "https://www.fedex.com/fedextrack/?trknbr=" + t;

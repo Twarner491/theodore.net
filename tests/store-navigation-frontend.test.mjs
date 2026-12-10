@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import { orderView } from "../lib/order-view.js";
 
 function harness({ document = {}, recovery } = {}) {
   const original = readFileSync(new URL("../docs/assets/js/store.js", import.meta.url), "utf8");
@@ -9,7 +10,7 @@ function harness({ document = {}, recovery } = {}) {
     cart = [{ id: "test", build: "test", qty: 2 }];
     if (globalThis.recovery) localRecovery = globalThis.recovery;
     openCart = function () { globalThis.opened += 1; }; track = function () {};
-    globalThis.helpers = { checkout, reveal, loadStripe, injectHeaderCart, storeIcon, productIcon };
+    globalThis.helpers = { checkout, reveal, loadStripe, injectHeaderCart, storeIcon, productIcon, timelineHTML };
   })();`);
   const context = vm.createContext({
     document: { readyState: "loading", addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, body: {}, documentElement: {}, ...document },
@@ -20,6 +21,20 @@ function harness({ document = {}, recovery } = {}) {
   vm.runInContext(source, context);
   return context;
 }
+
+test("order lookup links each shipped Asendia parcel using its own tracking number", () => {
+  const { timelineHTML } = harness().helpers;
+  const metadata = { fulfillment: "shipped", carrier: "Asendia", tracking: "AS100US" };
+  const render = (fields) => timelineHTML(orderView({ id: "pi_sample", metadata: { ...metadata, ...fields } }));
+  const links = (html) => Array.from(html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g), ([, url, number]) => [url, number]);
+  const first = ["https://track.asendia.com/track/AS100US", "AS100US"];
+  assert.deepEqual(links(render({})), [first]);
+
+  const split = { boxes: "0;1", box1: "2|Asendia|AS100US|https://example.test/label1.pdf",
+    box2: "3|USAExportPBA|AS200US|https://example.test/label2.pdf" };
+  assert.deepEqual(links(render(split)), [first, ["https://track.asendia.com/track/AS200US", "AS200US"]]);
+  assert.deepEqual(links(render({ ...split, fulfillment: "new" })), []);
+});
 
 test("checkout navigates immediately even while optional recovery remains pending", async () => {
   let flushed = 0;
