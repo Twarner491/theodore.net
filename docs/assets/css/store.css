@@ -378,6 +378,15 @@ header .md-header__option, header .md-header__button { pointer-events: auto; }
 .cart-line-gone .cart-line-img, .cart-line-gone .cart-line-price { opacity: 0.4; }
 .pe-status { font-size: 0.66em; opacity: 0.55; }
 .pe-tag { font-family: "JetBrains Mono"; font-weight: 400; font-size: 0.4em; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.5; vertical-align: middle; }
+.backorder { display: block; font-weight: 500; line-height: 1.4; }
+.backorder > span { display: block; font-weight: 300; }
+.pc-price:has(.backorder), .cart-line-variant:has(.backorder), .co-line-variant:has(.backorder) { opacity: 0.75; }
+.pc-price .backorder { font-size: 0.92em; }
+.store-grid .backorder { display: inline-block; margin-inline-start: 0.9em; }
+.product-card--mini .pc-price:has(.backorder) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.8em; }
+.pe-price:has(.backorder) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.8em; margin-inline-end: auto; }
+.pe-price .backorder { font-size: 0.52em; }
+.cart-line-variant .backorder, .co-line-variant .backorder { margin-block: 0.45em; }
 
 /* footer legal links */
 .content8 .copyright { margin-bottom: 0.3em; }

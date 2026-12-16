@@ -32,6 +32,15 @@ function landing(product, query) {
   return { context, elements };
 }
 
+test("a backorder keeps normal purchase controls and shows a plain-text estimate", () => {
+  const variant = { id: "electronics", price: 180, stripePrice: "price_test", status: "backorder",
+    backorderNote: "Processing in January <estimate>" };
+  const { elements } = landing({ id: "avian-mic", defaultBuild: variant.id, variants: [variant] }, "");
+  assert.match(elements[".pe-price"].innerHTML, /\$180.*Backordered.*Processing in January &lt;estimate&gt;/);
+  assert.match(elements[".pe-buy"].innerHTML, /Add to cart.*\$180/);
+  assert.equal(elements[".pe-buy"].disabled, false);
+});
+
 for (const [id, basePrice, price] of [["avian-visitors-kit", 450, 520], ["avian-mic", 180, 210]]) {
   test(`${id} catalog landing selects the complete kit and preserves paid attribution parameters`, () => {
     const product = { id, title: id, defaultBuild: "electronics", images: ["overview.png", "printed.png"], variants: [

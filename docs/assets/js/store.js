@@ -223,7 +223,7 @@
      variant's frontmatter. */
   const STATUS = {
     available:  { sell: true,  cta: "Add to cart", tag: "" },
-    backorder:  { sell: true,  cta: "Add to cart", tag: "Backorder" },
+    backorder:  { sell: true,  cta: "Add to cart", tag: "Backordered" },
     preorder:   { sell: true,  cta: "Pre-order",   tag: "Pre-order" },
     soldout:    { sell: false, cta: "",            tag: "Sold out" },
     comingSoon: { sell: false, cta: "",            tag: "Coming soon" },
@@ -245,7 +245,7 @@
   const productionBatchOf = (v) => PRODUCTION_BATCH_ROWS[productionBatchGroupOf(v)] || null;
   function cartVariantLabelHTML(v) {
     const group = productionBatchGroupOf(v);
-    if (!group || frameOrderQuantity(group, v.id)) return escapeHtml(v.label);
+    if (!group || frameOrderQuantity(group, v.id)) return escapeHtml(v.label) + backorderHTML(v);
     const row = productionBatchOf(v);
     return '<span data-production-batch-label="' + group + '" data-variant-label="' + escapeHtml(v.label) + '">' +
       escapeHtml(row ? "Batch " + row.ordinal : v.label) + '</span>';
@@ -304,6 +304,11 @@
      variant needs a Stripe Price before the UI can offer it. The backend still derives its
      trusted catalog independently and refuses every unpublished preview item. */
   const buyable = (v) => v != null && STATUS[statusOf(v)].sell && v.price != null && !!v.stripePrice;
+  function backorderHTML(v, compact = false) {
+    if (!v || statusOf(v) !== "backorder" || !buyable(v)) return "";
+    const note = !compact && v.backorderNote ? '<span>' + escapeHtml(v.backorderNote) + '</span>' : "";
+    return '<span class="backorder">' + STATUS.backorder.tag + note + '</span>';
+  }
   /* the instant a not-yet-buyable variant is counting down to, or null. `launchLabel` names the
      drop in copy ("Batch 1 opens Thu, Nov 12, 9:00 AM PST"), shown in the viewer's time zone. */
   const countdownTarget = (v) => { const t = launchTime(v); return t != null && Date.now() < t && !buyable(v) ? t : null; };
@@ -1042,7 +1047,7 @@
         '<div class="pc-imgwrap"' + (hero && bgFor(hero) ? ' style="background:' + bgFor(hero) + '"' : '') + '>' + (hero ? '<img class="pc-img"' + productImageAttrs(hero, "grid") + ' alt="' + escapeHtml(listing.title) + '" loading="lazy">' : '<span class="pc-img"></span>') + "</div>" +
         '<div class="pc-body">' + (buyBuild ? '<button class="pc-add" type="button" aria-label="Add ' + escapeHtml(listing.title) + ' to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>' : "") +
           '<p class="pc-title">' + escapeHtml(listing.title) + '</p><p class="pc-desc">' + escapeHtml(listing.teaser) + '</p>' +
-          '<p class="pc-price">' + (mp != null ? (showFrom ? '<span class="from">from</span>' : "") + money(mp) : listingStatus(listing)) + "</p></div>";
+          '<p class="pc-price">' + (mp != null ? (showFrom ? '<span class="from">from</span>' : "") + money(mp) + backorderHTML(exactVariant(p, buyBuild), true) : listingStatus(listing)) + "</p></div>";
       const add = card.querySelector(".pc-add");
       if (add) add.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); addToCart(p.id, buyBuild, 1); });
       grid.appendChild(card);
@@ -1259,13 +1264,14 @@
     const media = hero
       ? '<img class="pc-img"' + productImageAttrs(hero, "accessory") + ' alt="' + escapeHtml(a.title) + '" loading="lazy">'
       : '<span class="pc-img pc-ph">' + productIcon(a.icon) + '</span>';
+    const tag = backorderHTML(variant, true);
     const priceHTML = money(variant.price);
     const controls = '<span class="pc-addwrap">' + accAddHTML(a, b) + '</span>';
     const title = '<p class="pc-title">' + escapeHtml(a.title) + '</p>';
     const body = options.checkout
-      ? title + (!a.accessory ? '<p class="co-accessory-variant">' + escapeHtml(variant.label) + '</p>' : '') +
+      ? title + (!a.accessory || tag ? '<p class="co-accessory-variant">' + escapeHtml(variant.label) + tag + '</p>' : '') +
         '<div class="co-accessory-footer"><p class="pc-price">' + priceHTML + '</p>' + controls + '</div>'
-      : '<div class="pc-tophead">' + title + controls + '</div><p class="pc-price">' + priceHTML + '</p>';
+      : '<div class="pc-tophead">' + title + controls + '</div><p class="pc-price">' + priceHTML + tag + '</p>';
     return '<div class="product-card product-card--mini' + (options.checkout ? ' co-accessory' : '') + '" data-acc="' + escapeHtml(a.id) + '"' + (b ? ' data-build="' + escapeHtml(b) + '"' : '') + '>' +
       '<a class="pc-stretch" href="/store/' + encodeURIComponent(a.id) + '/' + (b ? '?variant=' + encodeURIComponent(b) : '') + '" aria-label="' + escapeHtml(a.title) + '"></a>' +
       '<div class="pc-imgwrap"' + (hero && bgFor(hero) ? ' style="background:' + bgFor(hero) + '"' : '') + '>' + media + "</div>" +
@@ -1375,7 +1381,8 @@
       ? !canIncreaseQuantity(P.id, build) || qty >= detailQuantityLimit() : qty <= 1; });
     const status = statusOf(v), st = STATUS[status], can = buyable(v), launchAt = countdownTarget(v);
     // Keep the price visible during a countdown or an inventory check; confirmed closed states show their status.
-    $(".pe-price", root).innerHTML = can ? money(v.price) + (st.tag ? ' <span class="pe-tag">' + st.tag + "</span>" : "")
+    const tag = status === "backorder" ? backorderHTML(v) : st.tag ? ' <span class="pe-tag">' + st.tag + "</span>" : "";
+    $(".pe-price", root).innerHTML = can ? money(v.price) + tag
       : (launchAt != null || status === "loading" || status === "unavailable" || status === "paused") && v.price != null ? money(v.price) : '<span class="pe-status">' + (st.tag || "Unavailable") + "</span>";
     $(".pe-qty", root).style.display = can ? "inline-flex" : "none";
     const batch = $(".pe-batch", root);

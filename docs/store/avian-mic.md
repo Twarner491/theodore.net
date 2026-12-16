@@ -26,6 +26,8 @@ related:
   - avian-visitors-kit
 variants:
   - id: electronics
+    status: backorder
+    backorderNote: Processing in January
     image: birdMicElectronics.png
     label: Electronics Kit
     price: 180
@@ -38,6 +40,8 @@ variants:
       - microSD card
       - Power cable & brick
   - id: electronics-printed
+    status: backorder
+    backorderNote: Processing in January
     image: birdMic3D.png
     label: "+ 3D Printed Case"
     price: 210

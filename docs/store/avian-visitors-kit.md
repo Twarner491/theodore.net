@@ -33,6 +33,8 @@ storeListings:
     title: Avian Visitors Kit
 variants:
   - id: electronics
+    status: backorder
+    backorderNote: Processing in January
     image: avianElectronics.png
     label: Electronics Kit
     price: 450
@@ -45,6 +47,8 @@ variants:
       - microSD card
       - Power cable & brick
   - id: electronics-printed
+    status: backorder
+    backorderNote: Processing in January
     image: frameAndBacking.png
     label: "+ Frame & Parts"
     price: 520

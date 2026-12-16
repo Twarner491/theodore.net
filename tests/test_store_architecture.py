@@ -332,6 +332,9 @@ class AvianVisitorsStoreArchitectureTests(unittest.TestCase):
                 with self.subTest(product=product['id'], variant=variant.get('id')):
                     if product['id'] in ('polargraph', 'polargraph-parts', 'micron-pens-9'):
                         self.assertEqual(variant.get('status'), 'soldout')
+                    elif product['id'] in ('avian-visitors-kit', 'avian-mic'):
+                        self.assertEqual(variant.get('status'), 'backorder')
+                        self.assertEqual(variant['backorderNote'], 'Processing in January')
                     else:
                         self.assertNotIn('status', variant)
                     self.assertTrue(variant.get('stripePrice'))

@@ -39,6 +39,27 @@ function harness(catalog = products, lines = [], { dark = false, imageBg = {}, d
 const line = (id, build = "electronics") => ({ id, build, qty: 1 });
 const ids = (helper) => Array.from(helper.suggestions(), (p) => p.id);
 
+test("backorder timing follows the selected kit through quick-add, cart and checkout", () => {
+  const mic = { ...products.find((p) => p.id === "avian-mic"),
+    variants: [regular, { ...printed, status: "backorder", backorderNote: "Processing in January" }] };
+  const catalog = products.map((p) => p.id === mic.id ? mic : p);
+  const kit = line(mic.id, printed.id);
+  const cart = harness(catalog, [kit, line(mic.id), line("mic-mount")]);
+  const beforeAdd = harness(catalog, [line("avian-visitors")]);
+  for (const html of [beforeAdd.miniCard(mic), beforeAdd.html()]) {
+    assert.match(html, /Backordered/);
+    assert.match(html, /aria-label="Add Bird Mic Kit to cart"/);
+    assert.match(html, /\$210/);
+  }
+  for (const html of [cart.drawer(), cart.line(kit, 0)]) {
+    assert.equal(html.match(/Processing in January/g)?.length, 1);
+    assert.match(html, /Backordered/);
+    assert.doesNotMatch(html, /no longer available/);
+  }
+  assert.doesNotMatch(cart.line(line(mic.id), 0), /Backordered|January/);
+  assert.doesNotMatch(cart.line(line("mic-mount"), 0), /Backordered|January/);
+});
+
 test("checkout gathers compatible authored accessories once and excludes products already in cart", () => {
   const checkout = harness(products, [line("avian-visitors"), line("avian-visitors-kit")]);
   assert.deepEqual(ids(checkout), ["avian-mic", "avian-visitors-parts", "mic-mount"]);

@@ -88,7 +88,7 @@ class MetaCatalogTests(unittest.TestCase):
                 self.assertEqual(url.path, '/store/' + product_id + '/')
                 self.assertEqual(variant['price'], price)
                 self.assertEqual(row['price'], '%.2f USD' % price)
-                self.assertEqual(row['availability'], 'in stock')
+                self.assertEqual(row['availability'], 'available for order')
 
     def test_real_kit_listing_fields_carry_exact_store_copy_weight_and_images(self):
         from pathlib import Path
@@ -107,6 +107,7 @@ class MetaCatalogTests(unittest.TestCase):
                 product = next(p for p in products if p['id'] == group)
                 variant = next(v for v in product['variants'] if v['id'] == variant_id)
                 self.assertEqual((row['group'], row['variantId'], row['price']), (group, variant_id, '%.2f USD' % price))
+                self.assertEqual(row['availability'], 'available for order')
                 self.assertEqual(row['productTitle'], product['title'])
                 self.assertEqual(row['variantLabel'], variant['label'])
                 self.assertEqual(row['shipWeightLb'], weight)
