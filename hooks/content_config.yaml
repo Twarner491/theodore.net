@@ -3,6 +3,13 @@
 
 external_projects:
 
+  - title: Year of the Birds
+    description: This year I’ve seen a lot of birds.
+    url: https://youtu.be/lEmGT9aoQj8
+    thumbnail: /assets/images/index/year-of-the-birds.webp
+    date: 2026-12-19
+    external: true
+
   # - title: Prime Real Estate
   #   description: A map of all the prime real estate globally
   #   url: https://prime.theodore.net
